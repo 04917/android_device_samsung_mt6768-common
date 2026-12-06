@@ -1,9 +1,6 @@
 # Aware
 ro.vendor.aware_available               u:object_r:vendor_aware_available_prop:s0
 
-# Dolby
-ro.vendor.dolby.                        u:object_r:vendor_dolby_prop:s0
-
 # Camera
 vendor.npu.usr_drv.log_mask             u:object_r:vendor_sec_camera_prop:s0
 vendor.camera.unihal.enable             u:object_r:vendor_camera_prop:s0
