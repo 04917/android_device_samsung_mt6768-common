@@ -51,7 +51,9 @@ PRODUCT_PACKAGES += \
     libdynproc \
     libhapticgenerator \
     libtinycompress \
-    libnbaio_mono
+    libnbaio_mono \
+    libxml2.vendor \
+    BakeliteDolby
 
 PRODUCT_PACKAGES += \
     android.hardware.soundtrigger@2.0-impl \
