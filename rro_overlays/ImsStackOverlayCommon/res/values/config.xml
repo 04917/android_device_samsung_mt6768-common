@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Keep emergency MMTEL and RCS gated until verified on target hardware -->
+    <bool name="config_imsstack_emergency_mmtel_feature">false</bool>
+    <bool name="config_imsstack_rcs_feature">false</bool>
+</resources>
