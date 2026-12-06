@@ -7,4 +7,8 @@
     <!-- Keep emergency MMTEL and RCS gated until verified on target hardware -->
     <bool name="config_imsstack_emergency_mmtel_feature">false</bool>
     <bool name="config_imsstack_rcs_feature">false</bool>
+
+    <!-- MT6768 uses HIDL android.hardware.radio@1.5::IRadio, which cannot report
+         dedicated-bearer QoS sessions (introduced in IRadio@1.6). -->
+    <bool name="config_imsstack_dedicated_bearer_qos_supported">false</bool>
 </resources>
