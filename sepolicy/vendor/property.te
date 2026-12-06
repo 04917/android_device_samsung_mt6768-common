@@ -13,3 +13,5 @@ type exported_radio_prop, property_type, system_property_type, system_public_pro
 
 vendor_public_prop(vendor_hwc_prop)
 vendor_restricted_prop(vendor_aware_available_prop);
+vendor_restricted_prop(vendor_audio_prop)
+vendor_public_prop(vendor_dolby_prop)

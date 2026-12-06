@@ -154,4 +154,5 @@
             <Limit name="performance-point-1280x720" value="120" />
         </MediaCodec>
     </Encoders>
+    <Include href="media_codecs_dolby_audio.xml" />
 </MediaCodecs>

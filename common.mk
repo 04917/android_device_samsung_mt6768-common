@@ -24,7 +24,7 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.effect@2.0-impl \
     android.hardware.audio.effect@6.0-impl \
     android.hardware.audio.effect@7.0-impl \
-    android.hardware.audio.service \
+    android.hardware.audio.service_64b \
     libaudioclient_aidl_conversion \
     libaudiofoundation.vendor \
     libbluetooth_audio_session \
@@ -52,6 +52,12 @@ PRODUCT_PACKAGES += \
     libhapticgenerator \
     libtinycompress \
     libnbaio_mono
+
+# Dolby Atmos (SW-DAP DMS)
+USE_HWDAP := false
+$(call inherit-product-if-exists, hardware/dolby/dolby.mk)
+PRODUCT_PACKAGES += \
+    BakeliteDolby
 
 PRODUCT_PACKAGES += \
     android.hardware.soundtrigger@2.0-impl \
@@ -473,7 +479,6 @@ PRODUCT_COPY_FILES += \
     prebuilts/vndk/v34/arm64/arch-arm64-armv8-a/shared/vndk-core/libtinyxml2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtinyxml2-v34.so \
     prebuilts/vndk/v31/arm64/arch-arm64-armv8-a/shared/vndk-sp/libhidlbase.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libhidlbase-v31.so \
     prebuilts/vndk/v31/arm64/arch-arm64-armv8-a/shared/llndk-stub/liblog.so:$(TARGET_COPY_OUT_VENDOR)/lib64/liblog-v31.so \
-    prebuilts/vndk/v33/arm64/arch-arm64-armv8-a/shared/vndk-core/libstagefright_foundation.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libstagefright_foundation-v33.so \
     prebuilts/vndk/v31/arm64/arch-arm64-armv8-a/shared/vndk-core/libstagefright_bufferqueue_helper.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libstagefright_bufferqueue_helper-v31.so \
     prebuilts/vndk/v33/arm64/arch-arm64-armv8-a/shared/vndk-sp/libion.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libion.so \
     prebuilts/vndk/v33/arm64/arch-arm-armv8-a/shared/vndk-sp/libion.so:$(TARGET_COPY_OUT_VENDOR)/lib/libion.so
