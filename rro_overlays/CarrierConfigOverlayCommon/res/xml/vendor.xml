@@ -66,7 +66,6 @@
             <item value="bip:2" />
         </string-array>
         <string name="config_ims_package_override_string">com.google.android.ims</string>
-        <string name="config_ims_mmtel_package_override_string">com.android.phone</string>
     </carrier_config>
     <carrier_config mcc="001" mnc="01">
         <string-array name="allowed_initial_attach_apn_types_string_array" num="5">

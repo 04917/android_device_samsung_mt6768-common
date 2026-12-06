@@ -264,6 +264,7 @@ PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
 PRODUCT_PACKAGES += \
     CarrierConfigOverlayCommon \
     FrameworksResOverlayCommon \
+    ImsStackOverlayCommon \
     SettingsOverlayCommon \
     SystemUIOverlayCommon \
     TelephonyOverlayCommon \
@@ -311,11 +312,14 @@ PRODUCT_BOOT_JARS += \
     mediatek-framework \
     mediatek-ims-base
 
-# VoLTE
+# VoLTE / IMS (ImsStack + ImsMedia + CarrierSettings)
+$(call inherit-product, packages/modules/ImsMedia/imsmedia.mk)
+$(call inherit-product, packages/apps/CarrierSettings/carrier_settings.mk)
+
 PRODUCT_PACKAGES += \
+    ImsStack \
     Iwlan \
-    QualifiedNetworksService \
-    PhhIms
+    QualifiedNetworksService
 
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.dbg.allow_ims_off=1
@@ -412,8 +416,7 @@ PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/media,$(TARGET_COPY_OUT_VENDOR)/etc) \
     $(LOCAL_PATH)/configs/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-mediatek.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-mediatek.xml \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-me.phh.ims.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-me.phh.ims.xml
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-mediatek.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-mediatek.xml
 
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.vendor.recovery_update=false
 
