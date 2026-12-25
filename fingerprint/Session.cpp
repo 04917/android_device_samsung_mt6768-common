@@ -95,9 +95,15 @@ ndk::ScopedAStatus Session::enroll(const HardwareAuthToken& hat,
         mCb->onError(Error::UNABLE_TO_PROCESS, error);
     }
 
-    if (FingerprintHalProperties::force_calibrate().value_or(false)) {
-        while (!mCaptureReady) {
+    if (!error && FingerprintHalProperties::force_calibrate().value_or(false)) {
+        constexpr int kMaxWaitAttempts = 30;
+        int attempts = 0;
+        while (!mCaptureReady.load() && attempts < kMaxWaitAttempts) {
             std::this_thread::sleep_for(100ms);
+            attempts++;
+        }
+        if (!mCaptureReady.load()) {
+            LOG(WARNING) << "Timed out waiting for capture ready event during enroll";
         }
     }
 
@@ -216,16 +222,19 @@ ndk::ScopedAStatus Session::onPointerDown(int32_t /*pointerId*/, int32_t /*x*/, 
                                           float /*minor*/, float /*major*/) {
     LOG(INFO) << "onPointerDown";
 
+    mPointerDown = true;
+    mTouchEventSent = false;
+
     std::string sensorTypeProp = FingerprintHalProperties::type().value_or("");
     if (sensorTypeProp == "udfps_optical") {
         mBrightnessRestore = std::make_unique<TimedRestore>("/sys/class/backlight/panel/brightness");
         mBrightnessRestore->set(331);
-    }
-
-    if (FingerprintHalProperties::request_touch_event().value_or(false)) {
+    } else if (FingerprintHalProperties::request_touch_event().value_or(false)) {
+        mTouchEventSent = true;
         mHal.request(SEM_REQUEST_TOUCH_EVENT, 2);
     }
     checkSensorLockout();
+    mCb->onAcquired(AcquiredInfo::START, 0);
 
     return ndk::ScopedAStatus::ok();
 }
@@ -233,12 +242,16 @@ ndk::ScopedAStatus Session::onPointerDown(int32_t /*pointerId*/, int32_t /*x*/, 
 ndk::ScopedAStatus Session::onPointerUp(int32_t /*pointerId*/) {
     LOG(INFO) << "onPointerUp";
 
+    mPointerDown = false;
+
     std::string sensorTypeProp = FingerprintHalProperties::type().value_or("");
     if (sensorTypeProp == "udfps_optical") {
         mBrightnessRestore.reset();
     }
 
-    if (FingerprintHalProperties::request_touch_event().value_or(false)) {
+    if (FingerprintHalProperties::request_touch_event().value_or(false) &&
+        (sensorTypeProp != "udfps_optical" || mTouchEventSent)) {
+        mTouchEventSent = false;
         mHal.request(SEM_REQUEST_TOUCH_EVENT, 1);
     }
 
@@ -248,7 +261,14 @@ ndk::ScopedAStatus Session::onPointerUp(int32_t /*pointerId*/) {
 ndk::ScopedAStatus Session::onUiReady() {
     LOG(INFO) << "onUiReady";
 
-    // TODO: stub
+    std::string sensorTypeProp = FingerprintHalProperties::type().value_or("");
+    if (sensorTypeProp == "udfps_optical" &&
+        FingerprintHalProperties::request_touch_event().value_or(false) &&
+        mPointerDown && !mTouchEventSent) {
+        std::this_thread::sleep_for(35ms);
+        mTouchEventSent = true;
+        mHal.request(SEM_REQUEST_TOUCH_EVENT, 2);
+    }
 
     return ndk::ScopedAStatus::ok();
 }
@@ -282,8 +302,8 @@ ndk::ScopedAStatus Session::onContextChanged(const OperationContext& /*context*/
     return ndk::ScopedAStatus::ok();
 }
 
-ndk::ScopedAStatus Session::onPointerCancelWithContext(const PointerContext& /*context*/) {
-    return ndk::ScopedAStatus::ok();
+ndk::ScopedAStatus Session::onPointerCancelWithContext(const PointerContext& context) {
+    return onPointerUp(context.pointerId);
 }
 
 ndk::ScopedAStatus Session::setIgnoreDisplayTouches(bool /*shouldIgnore*/) {
@@ -292,6 +312,9 @@ ndk::ScopedAStatus Session::setIgnoreDisplayTouches(bool /*shouldIgnore*/) {
 
 ndk::ScopedAStatus Session::cancel() {
     int32_t ret = mHal.ss_fingerprint_cancel();
+
+    mPointerDown = false;
+    mTouchEventSent = false;
 
     std::string sensorTypeProp = FingerprintHalProperties::type().value_or("");
     if (sensorTypeProp == "udfps_optical") {
@@ -500,7 +523,7 @@ void Session::notify(const fingerprint_msg_t* msg) {
 }
 
 void Session::onCaptureReady() {
-    mCaptureReady = true;
+    mCaptureReady.store(true);
 }
 
 }  // namespace fingerprint
