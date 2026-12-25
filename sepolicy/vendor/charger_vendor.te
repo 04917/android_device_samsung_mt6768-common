@@ -1,0 +1,11 @@
+# Allow charger_vendor to read Samsung/SM5714 battery & power_supply sysfs nodes
+allow charger_vendor sysfs_battery:dir r_dir_perms;
+allow charger_vendor sysfs_battery:file r_file_perms;
+allow charger_vendor sysfs_battery:lnk_file r_file_perms;
+
+# Allow charger_vendor to read wakeup nodes and access panel display/backlight sysfs
+allow charger_vendor sysfs_wakeup:dir r_dir_perms;
+allow charger_vendor sysfs_wakeup:file r_file_perms;
+allow charger_vendor sysfs_wakeup:lnk_file r_file_perms;
+allow charger_vendor sysfs_ski_display_writable:dir r_dir_perms;
+allow charger_vendor sysfs_ski_display_writable:file rw_file_perms;
