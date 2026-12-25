@@ -31,8 +31,6 @@ vendor/bin/mt6660_calibration
 vendor/bin/rt5512_calibration
 vendor/etc/init/audiocmdservice_atci.rc
 vendor/etc/aurisys_config.xml
-vendor/lib/hw/android.hardware.audio@6.0-impl-mediatek.so
-vendor/lib/hw/android.hardware.audio@7.0-impl-mediatek.so
 vendor/lib/hw/audio.primary.mt6768.so|ae09bcd87161f520a40772b38b09ccd2c948deaa
 vendor/lib/hw/audio.sec_primary.default.so
 vendor/lib/hw/vendor.samsung.hardware.audio@1.0-impl.so
@@ -63,10 +61,7 @@ vendor/lib/libspeechparser_vendor.so
 vendor/lib/vendor.mediatek.hardware.audio@6.1.so
 vendor/lib/vendor.mediatek.hardware.audio@7.1.so
 vendor/lib/vendor.samsung.hardware.audio@1.0.so
-vendor/lib64/hw/android.hardware.audio@6.0-impl-mediatek.so
-vendor/lib64/hw/android.hardware.audio@7.0-impl-mediatek.so
 vendor/lib64/hw/audio.primary.mt6768.so|188f4eca87aa83b680b0d9dc4ed161d79713ad04
-vendor/lib64/hw/audio.r_submix.mt6768.so
 vendor/lib64/hw/audio.sec_primary.default.so
 vendor/lib64/hw/vendor.samsung.hardware.audio@1.0-impl.so
 vendor/lib64/libMtkSpeechEnh.so
