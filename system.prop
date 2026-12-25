@@ -107,7 +107,7 @@ debug.hwui.level=high
 ro.vendor.perf.scroll_opt=true
 
 # Telephony
-ro.telephony.iwlan_operation_mode=legacy
+ro.telephony.iwlan_operation_mode=AP-assisted
 ro.vendor.mtk_telephony_add_on_policy=0
 
 # Temporary enables NAV bar (soft keys)
