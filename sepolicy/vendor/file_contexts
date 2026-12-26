@@ -51,15 +51,13 @@
 # NFC
 /dev/sec-nfc-fn                                                                             u:object_r:nfc_device:s0
 /(vendor|system/vendor)/bin/hw/sec\.android\.hardware\.nfc@1\.2-service                     u:object_r:hal_nfc_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.nfc-service\.sec                          u:object_r:hal_nfc_default_exec:s0
 
 # Partitions
 /dev/block/mmcblk0p1                                                u:object_r:efsblk_device:s0
 /dev/block/platform/.+/by-name/(efs|EFS)?                           u:object_r:efsblk_device:s0
 /dev/block/mmcblk0p3                                                u:object_r:steady_block_device:s0
 /dev/block/platform/.+/by-name/(steady|STEADY)?                     u:object_r:steady_block_device:s0
-
-# Power
-/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.mt6768-libperfmgr             u:object_r:hal_power_default_exec:s0
 
 # RIL
 /vendor/bin/secril_config_svc                                       u:object_r:vendor_secril_config_svc_exec:s0
