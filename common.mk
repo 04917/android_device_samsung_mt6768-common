@@ -26,9 +26,8 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.effect@7.0-impl \
     android.hardware.audio.service \
     libaudioclient_aidl_conversion \
-    libaudiofoundation.vendor \
-    libbluetooth_audio_session \
-    spatializer-aidl-cpp.vendor
+    libaudiofoundation \
+    libbluetooth_audio_session
 
 # Shims
 PRODUCT_PACKAGES += \
