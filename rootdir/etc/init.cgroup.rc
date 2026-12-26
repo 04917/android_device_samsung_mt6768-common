@@ -48,6 +48,39 @@ on init
     chown system system /dev/stune/io/tasks
     chmod 0666 /dev/stune/io/tasks
 
+on boot
+    # PowerHAL DAC permissions for powerhint.json nodes
+    chown system system /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_fg_boost
+    chmod 0664 /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_fg_boost
+    chown system system /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_ta_boost
+    chmod 0664 /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_ta_boost
+    chown system system /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_bg_boost
+    chmod 0664 /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_bg_boost
+    chown system system /proc/perfmgr/boost_ctrl/eas_ctrl/m_sched_migrate_cost_n
+    chmod 0664 /proc/perfmgr/boost_ctrl/eas_ctrl/m_sched_migrate_cost_n
+    chown system system /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_uclamp_min
+    chmod 0664 /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_uclamp_min
+    chown system system /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_bg_uclamp_min
+    chmod 0664 /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_bg_uclamp_min
+    chown system system /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_fg_uclamp_min
+    chmod 0664 /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_fg_uclamp_min
+    chown system system /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_ta_uclamp_min
+    chmod 0664 /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_ta_uclamp_min
+    chown system system /proc/perfmgr/boost_ctrl/dram_ctrl/ddr
+    chmod 0664 /proc/perfmgr/boost_ctrl/dram_ctrl/ddr
+    chown system system /proc/cpufreq/cpufreq_cci_mode
+    chmod 0664 /proc/cpufreq/cpufreq_cci_mode
+    chown system system /sys/kernel/ged/hal/custom_boost_gpu_freq
+    chmod 0664 /sys/kernel/ged/hal/custom_boost_gpu_freq
+    chown system system /sys/devices/platform/13040000.mali/js_ctx_scheduling_mode
+    chmod 0664 /sys/devices/platform/13040000.mali/js_ctx_scheduling_mode
+    chown system system /sys/devices/platform/13040000.mali/js_scheduling_period
+    chmod 0664 /sys/devices/platform/13040000.mali/js_scheduling_period
+    chown system system /sys/devices/platform/13040000.mali/dvfs_period
+    chmod 0664 /sys/devices/platform/13040000.mali/dvfs_period
+    chown system system /dev/stune/camera-daemon/schedtune.boost
+    chmod 0664 /dev/stune/camera-daemon/schedtune.boost
+
 on property:sys.boot_completed=1
 
     write /sys/devices/system/cpu/eas/enable 1
