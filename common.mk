@@ -362,6 +362,11 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek/libmtkperf_client \
     hardware/samsung
 
+# Exclude unused LineageOS-SDK dependent Samsung packages
+PRODUCT_SOURCE_ROOT_DIRS += \
+    -hardware/samsung/packages/AdvancedDisplay \
+    -hardware/samsung/packages/Doze
+
 # Thermal
 PRODUCT_PACKAGES += \
     android.hardware.thermal@1.0-impl \
