@@ -107,9 +107,6 @@ persist.vendor.connsys.fm_chipid=mt6631
 ro.vendor.fm.platform=mt6631
 persist.radio.multisim.config=dsds
 
-# FS-verity
-ro.apk_verity.mode=2
-
 # GPS
 ro.vendor.ap_info_monitor=0
 ro.vendor.gps.chrdev=gps_drv
@@ -153,7 +150,6 @@ media.c2.dmabuf.padding=3072
 ro.vendor.jpeg_decode_sw_opt=1
 ro.vendor.mml.mtk_mml_support=0
 ro.vendor.mtk_prefer_64bit_proc=0
-ro.vendor.mtk_sec_video_path_support=1
 ro.vendor.mtk_video_hevc_enc_support=1
 ro.vendor.pref_scale_enable_cfg=1
 vendor.mtk.c2.venc.timestretch.disabled=1

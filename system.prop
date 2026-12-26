@@ -22,9 +22,6 @@ dalvik.vm.background-dex2oat-threads=4
 # Disable iorapd
 ro.iorapd.enable=false
 
-# Display
-ro.opengles.version=196610
-
 # Filesystem
 fs_mgr.overlayfs.prefer_cache_backing_storage=true
 
@@ -33,9 +30,6 @@ ro.vendor.qti.va_aosp.support=1
 
 # GNSS
 ro.vendor.system.mtk_mapi_support=1
-
-# Identity
-Build.BRAND=MTK
 
 # IMS
 persist.dbg.volte_avail_ovr=1
@@ -59,9 +53,6 @@ ro.vendor.mtk_omacp_support=1
 persist.vendor.mdlog.flush_log_ratio=0
 ro.product_ship=true
 
-# OEM Unlock
-ro.oem_unlock_supported=1
-
 # Perfetto
 persist.traced.enable=1
 
@@ -83,14 +74,8 @@ persist.radio.sib16_support=1
 persist.vendor.mtk.vilte.enable=1
 persist.vendor.pco5.radio.ctrl=0
 persist.vendor.pms_removable=1
-persist.vendor.vilte_support=1
 persist.vendor.vzw_device_type=0
 persist.vendor.wfc.sys_wfc_support=1
-persist.radio.multisim.config=dsds
-
-# RIL
-vendor.rild.libpath=mtk-ril.so
-vendor.rild.libargs=-d /dev/ttyC0
 
 # SurfaceFlinger
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
@@ -98,7 +83,6 @@ ro.surface_flinger.set_idle_timer_ms=800
 ro.surface_flinger.set_touch_timer_ms=1100
 ro.surface_flinger.set_display_power_timer_ms=1000
 ro.surface_flinger.has_HDR_display=false
-debug.sf.enable_transaction_tracing=false
 ro.config.low_ram=false
 debug.hwui.level=high
 
