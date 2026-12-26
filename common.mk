@@ -123,7 +123,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey \
     android.hardware.drm@1.4.vendor \
-    libdrm.vendor\
+    libdrm.vendor \
     libdrmclearkeyplugin \
     libmockdrmcryptoplugin \
     libprotobuf-cpp-full-3.9.1-vendorcompat \
@@ -220,6 +220,7 @@ PRODUCT_PACKAGES += \
     android.hardware.power-V2-ndk.vendor \
     android.hardware.power-V6-ndk.vendor \
     android.hardware.graphics.allocator-V1-ndk.vendor \
+    android.hardware.graphics.allocator-V2-ndk.vendor \
     android.hardware.graphics.common-V5-ndk.vendor \
     android.hardware.media.c2-V1-ndk.vendor
 
@@ -277,9 +278,6 @@ PRODUCT_PACKAGES += \
     libmtkperf_client_vendor \
     libmtkperf_client
 
-TARGET_TAP_TO_WAKE_NODE := /sys/touchpanel/double_tap
-$(call soong_config_set,mediatek_power,double_tap_to_wake_node,$(TARGET_TAP_TO_WAKE_NODE))
-
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
@@ -297,12 +295,6 @@ PRODUCT_PACKAGES += \
     android.hardware.radio@1.6.vendor \
     secril_config_svc \
     libjsoncpp.vendor
-
-# Radio (IMS)
-PRODUCT_BOOT_JARS += \
-    mediatek-common \
-    mediatek-framework \
-    mediatek-ims-base
 
 # VoLTE
 PRODUCT_PACKAGES += \
@@ -457,8 +449,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml \
     frameworks/native/data/etc/android.software.opengles.deqp.level-2020-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level.xml \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml \
-    frameworks/native/data/etc/android.software.vulkan.deqp.level-2020-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml \
-    frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nxp.mifare.xml
+    frameworks/native/data/etc/android.software.vulkan.deqp.level-2020-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
 
 # VNDK
 PRODUCT_COPY_FILES += \

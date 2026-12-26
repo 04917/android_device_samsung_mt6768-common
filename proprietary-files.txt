@@ -33,7 +33,6 @@ vendor/etc/init/audiocmdservice_atci.rc
 vendor/etc/aurisys_config.xml
 vendor/lib/hw/audio.primary.mt6768.so|ae09bcd87161f520a40772b38b09ccd2c948deaa
 vendor/lib/hw/audio.sec_primary.default.so
-vendor/lib/hw/vendor.samsung.hardware.audio@1.0-impl.so
 vendor/lib/libMtkSpeechEnh.so
 vendor/lib/lib_iir.so
 vendor/lib/libalsautils.so
@@ -63,7 +62,6 @@ vendor/lib/vendor.mediatek.hardware.audio@7.1.so
 vendor/lib/vendor.samsung.hardware.audio@1.0.so
 vendor/lib64/hw/audio.primary.mt6768.so|188f4eca87aa83b680b0d9dc4ed161d79713ad04
 vendor/lib64/hw/audio.sec_primary.default.so
-vendor/lib64/hw/vendor.samsung.hardware.audio@1.0-impl.so
 vendor/lib64/libMtkSpeechEnh.so
 vendor/lib64/lib_SamsungRec_07010.so
 vendor/lib64/lib_iir.so
@@ -440,7 +438,6 @@ vendor/lib/libbluetoothem_mtk.so
 vendor/lib/libbt-vendor.so
 vendor/lib/vendor.mediatek.hardware.bluetooth.audio@2.1.so
 vendor/lib/vendor.mediatek.hardware.bluetooth.audio@2.2.so
-vendor/lib/vendor.samsung.hardware.bluetooth@2.0.so
 vendor/lib64/hw/vendor.mediatek.hardware.bluetooth.audio@2.1-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.bluetooth.audio@2.2-impl.so
 vendor/lib64/libbluetooth_audio_session_mediatek.so
@@ -452,7 +449,6 @@ vendor/lib64/libbluetoothem_mtk.so
 vendor/lib64/libbt-vendor.so
 vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.1.so
 vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.2.so
-vendor/lib64/vendor.samsung.hardware.bluetooth@2.0.so
 
 # Bluetooth-AptX
 system/lib/libaptX_encoder.so
@@ -868,7 +864,6 @@ vendor/lib/libfidoauthnr_v2.so
 vendor/lib64/libfidoauthnr_v2.so
 
 # Fingerprint
-vendor/etc/init/fingerprint_common.rc
 vendor/etc/init/init.fingerprint.rc
 vendor/lib/libbauthserver.so
 vendor/lib/libbauthtzcommon.so
@@ -932,7 +927,6 @@ vendor/firmware/txpowerctrl.cfg
 vendor/firmware/wifi.cfg
 
 # Fingerprint
-vendor/etc/init/fingerprint_common.rc
 vendor/etc/init/init.fingerprint.rc
 vendor/lib64/libegis_fp_normal_sensor_test.so
 vendor/lib64/libgf_in_system_lib.so
@@ -1398,10 +1392,6 @@ vendor/etc/virtual-spn-conf-by-efspn.xml
 vendor/etc/virtual-spn-conf-by-imsi.xml
 
 # Radio (IMS)
-system/framework/mediatek-common.jar
-system/framework/mediatek-framework.jar
-system/framework/mediatek-ims-base.jar
-system/priv-app/imsservice/imsservice.apk|9d88ea1e52476f6efb8c0031c951b70e32c8f662
 
 # SAIV
 vendor/etc/saiv/gae/MeanFea.bin
