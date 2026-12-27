@@ -295,3 +295,8 @@ ro.vendor.mtk_wfd_support=1
 ro.vendor.wfd.dummy.enable=0
 ro.vendor.wfd.iframesize.level=0
 vendor.connsys.driver.ready=no
+
+# Vibrator
+ro.vendor.vibrator_hal.click_duration=30
+ro.vendor.vibrator_hal.tick_duration=20
+ro.vendor.vibrator_hal.texture_tick_duration=18

@@ -378,8 +378,7 @@ PRODUCT_PACKAGES += \
 
 # Vibrator
 PRODUCT_PACKAGES += \
-    android.hardware.vibrator-service.samsung \
-    vibrator.default
+    android.hardware.vibrator-service.samsung
 
 # Samsung Proximity Helper
 PRODUCT_PACKAGES += SamsungProximityHelper
