@@ -469,6 +469,10 @@ void Session::notify(const fingerprint_msg_t* msg) {
             if (FingerprintHalProperties::cancel_on_enroll_completion().value_or(false)) {
                 if (msg->data.enroll.samples_remaining == 0) mHal.ss_fingerprint_cancel();
             }
+            if (msg->data.enroll.samples_remaining == 0 &&
+                FingerprintHalProperties::type().value_or("") == "udfps_optical") {
+                mBrightnessRestore.reset();
+            }
             LOG(DEBUG) << "onEnrollResult(fid=" << msg->data.enroll.finger.fid
                        << ", gid=" << msg->data.enroll.finger.gid
                        << ", rem=" << msg->data.enroll.samples_remaining << ")";
