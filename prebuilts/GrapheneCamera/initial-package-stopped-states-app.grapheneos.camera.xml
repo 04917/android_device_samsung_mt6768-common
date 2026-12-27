@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <initial-package-state package="app.grapheneos.camera" stopped="false"/>
+</config>
