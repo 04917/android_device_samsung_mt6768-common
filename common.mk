@@ -475,3 +475,6 @@ PRODUCT_COPY_FILES += \
     # Inherit the proprietary files
 $(call inherit-product, vendor/samsung/mt6768-common/mt6768-common-vendor.mk)
 
+# Dolby Atmos (DMS)
+$(call inherit-product, hardware/dolby/dolby.mk)
+
