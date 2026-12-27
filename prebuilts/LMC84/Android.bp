@@ -1,0 +1,21 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app_import {
+    name: "LMC84",
+    apk: "LMC8.4_R18F1_Scan3D.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    enforce_uses_libs: false,
+    overrides: [
+        "Aperture",
+        "Camera2",
+        "Snap",
+        "GrapheneCamera",
+    ],
+    dex_preopt: {
+        enabled: false,
+    },
+}
