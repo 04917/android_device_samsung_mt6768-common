@@ -11,6 +11,7 @@
 class TimedRestore {
     std::string filename;
     int saved_value;
+    int applied_value;
 
 public:
     TimedRestore() = delete;
