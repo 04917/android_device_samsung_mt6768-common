@@ -72,8 +72,8 @@ ro.vendor.mtk_slow_motion_support=1
 ro.vendor.mtk_zsdhdr_support=1
 vendor.camera.mdp.cz.enable=1
 vendor.camera.mdp.dre.enable=0
-vendor.camera.aux.packagelist=com.samsung.android.scan3d,com.samsung.android.ruler,com.android.MGC_8_4_300
-persist.vendor.camera.privapp.list=com.samsung.android.scan3d,com.samsung.android.ruler,com.android.MGC_8_4_300
+vendor.camera.aux.packagelist=app.grapheneos.camera,com.samsung.android.scan3d,com.android.MGC_8_4_300
+persist.vendor.camera.privapp.list=app.grapheneos.camera,com.samsung.android.scan3d,com.android.MGC_8_4_300
 
 # Data
 ro.crypto.metadata_init_delete_all_keys.enabled=false
